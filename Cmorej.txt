@@ -1,0 +1,77 @@
+def ponuka():
+    print ("0.Punuka\n1.Pridanie zamestnanca\n2.Zobraziť všetkych zamestancov\n3.Vyhľadať zamestanca podľa mena\n4.Zmazať zamestnanca\n5.Štatistiky\n6.Koniec programu")
+def zle():
+    print("Zadal si niečo zle")
+
+celok = {}
+print ("EVIDENCIA ZAMESTNANCOV")
+ponuka ()
+
+while True:
+    vyber = int(input("Vyber si z danej ponuky: "))
+
+    if vyber == 0:
+        ponuka ()
+
+
+    elif vyber == 1:
+        meno = input ("Zadaj meno zamestnanca: ")
+        meno = meno.title()
+        vek = abs(int(input(f"Zadaj vek pre zamestnanca {meno}: ")))
+        oddelenie = input(f"Odelenie pre {meno}: ")
+        plat = abs(int(input(f"Zadaj plat pre {meno}: ")))
+
+        celok[meno]= {
+            "vek": vek,
+            "oddelenie": oddelenie,
+            "plat": plat
+        }
+        
+    elif vyber == 2:
+        if not celok :
+            print ("\nNemaš žiadneho zamestnanca\n")
+        else: 
+            for i,j in enumerate(celok.items(), start =1):
+                print (i,j)
+
+    elif vyber == 3:
+        hladanie = input("Zadaj meno ktore chceš najsť: ")
+        hladanie = hladanie.title()
+
+        if hladanie in celok:
+            hladanie = celok[hladanie]
+            print (hladanie)
+
+        else:
+            zle()
+
+    elif vyber == 4:
+        zmazanie = input("Zadaj meno ktore chceš vymazať: ")
+        zmazanie = zmazanie.title()
+        if zmazanie in celok:
+            del celok[zmazanie]
+            print (f"Zamestnanec {zmazanie} bol vymzazany")
+
+        else: 
+            zle()
+
+    elif vyber == 5:
+        print("Počet zamestnancov je:",len(celok))
+        dlzka = len(celok)
+        celkovy_vek = 0
+        celkovy_plat = 0
+        platcelok = 0
+        for info in celok.values():
+            celkovy_vek += info["vek"]
+            celkovy_plat += info["plat"]
+            priemer = celkovy_vek / dlzka
+            priemer_plat = celkovy_plat / dlzka
+        print (f"Priemer zamestnancov je: {priemer}\n Celkovy plat firmy je : {celkovy_plat}")
+
+
+    elif vyber == 6:
+        print ("Koniec programu")
+        break
+
+    else:
+        zle()
